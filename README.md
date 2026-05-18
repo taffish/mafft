@@ -21,7 +21,7 @@ taf install mafft
 Install the exact release:
 
 ```sh
-taf install mafft 7.525-r1
+taf install mafft 7.525-r2
 ```
 
 For local testing before the app is published to the public index:
@@ -129,9 +129,9 @@ file when running normal workflows. Use `--thread N` for explicit threading;
 ```text
 name: mafft
 command: taf-mafft
-version: 7.525-r1
+version: 7.525-r2
 kind: tool
-image: ghcr.io/taffish/mafft:7.525-r1
+image: ghcr.io/taffish/mafft:7.525-r2
 ```
 
 ## Container
@@ -148,6 +148,12 @@ It compiles MAFFT from source with GCC/G++, installs it into `/opt/mafft`, and
 enables the upstream DASH client by building with `DASH_CLIENT=dash_client`.
 The final image keeps upstream docs, manual pages, sample data, and license
 files under `/opt/mafft/share/doc/mafft`.
+
+The Dockerfile performs build-time source checksum, compile, install-layout,
+and key-file checks. Runtime behavior checks, including upstream help/manual
+output, script syntax, dynamic linkage, and small alignment workflows, are kept
+in the TAFFISH smoke metadata so multi-architecture image builds do not depend
+on QEMU-emulated runtime probes during Docker build.
 
 The image includes:
 
@@ -260,10 +266,10 @@ Useful checks before publishing:
 taf check
 taf build
 taf publish --release --dry-run
-docker build -t ghcr.io/taffish/mafft:7.525-r1 -f docker/Dockerfile .
-docker build --platform linux/amd64 -t ghcr.io/taffish/mafft:7.525-r1-amd64-test -f docker/Dockerfile .
-docker run --rm ghcr.io/taffish/mafft:7.525-r1 mafft --version
-docker run --rm ghcr.io/taffish/mafft:7.525-r1 mafft --help
+docker build -t ghcr.io/taffish/mafft:7.525-r2 -f docker/Dockerfile .
+docker build --platform linux/amd64 -t ghcr.io/taffish/mafft:7.525-r2-amd64-test -f docker/Dockerfile .
+docker run --rm ghcr.io/taffish/mafft:7.525-r2 mafft --version
+docker run --rm ghcr.io/taffish/mafft:7.525-r2 mafft --help
 ```
 
 The repository wrapper files are licensed under Apache-2.0. Upstream MAFFT core

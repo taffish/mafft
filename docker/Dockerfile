@@ -97,44 +97,19 @@ RUN set -eux; \
     command -v lynx; \
     command -v gawk; \
     command -v gzip; \
-    mafft --version 2>&1 | grep -F "v${MAFFT_VERSION}" >/dev/null; \
-    mafft --help 2>&1 | grep -F "MAFFT v${MAFFT_VERSION}" >/dev/null; \
-    mafft --man 2>&1 | grep -F "MAFFT" >/dev/null; \
+    test -r /opt/mafft/share/man/man1/mafft.1; \
+    test -r /opt/mafft/share/man/man1/mafft-homologs.1; \
+    test -r /opt/mafft/share/doc/mafft/README.md; \
+    test -r /opt/mafft/share/doc/mafft/license; \
+    test -r /opt/mafft/share/doc/mafft/license.extensions; \
+    test -r /opt/mafft/share/doc/mafft/test/samplerna; \
     test -x /opt/mafft/libexec/mafft/mxscarnamod; \
     test -x /opt/mafft/libexec/mafft/dash_client; \
-    ruby -c /opt/mafft/bin/mafft-homologs.rb >/dev/null; \
-    ruby -c /opt/mafft/bin/mafft-sparsecore.rb >/dev/null; \
-    perl -c /opt/mafft/libexec/mafft/mafftash_premafft.pl >/dev/null; \
-    perl -c /opt/mafft/libexec/mafft/seekquencer_premafft.pl >/dev/null; \
-    ldd /opt/mafft/libexec/mafft/tbfast | grep -F libc >/dev/null
-
-RUN set -eux; \
-    mkdir -p /tmp/mafft-check; \
-    cd /tmp/mafft-check; \
-    printf '%s\n' \
-        '>seq1' 'ACGTACGTACGT' \
-        '>seq2' 'ACGTCGTTACGT' \
-        '>seq3' 'ACGTTGCAACGT' > dna.fa; \
-    for cmd in mafft linsi ginsi einsi fftns fftnsi nwns nwnsi; do \
-        "$cmd" --thread 1 --quiet dna.fa > "${cmd}.fa"; \
-        test "$(grep -c '^>' "${cmd}.fa")" = 3; \
-    done; \
-    printf '%s\n' \
-        '>p1' 'ACGTACGT' \
-        '>p2' 'ACGTTCGT' > profile1.fa; \
-    printf '%s\n' \
-        '>p3' 'ACGTACGA' \
-        '>p4' 'ACGTTTGA' > profile2.fa; \
-    mafft-profile profile1.fa profile2.fa > profile.fa; \
-    test "$(grep -c '^>' profile.fa)" = 4; \
-    mafft-distance dna.fa > distance.tsv; \
-    test -s distance.tsv; \
-    cp /opt/mafft/share/doc/mafft/test/samplerna rna.fa; \
-    mafft-qinsi --thread 1 --quiet rna.fa > qinsi.fa; \
-    mafft-xinsi --thread 1 --quiet rna.fa > xinsi.fa; \
-    grep -q '^>' qinsi.fa; \
-    grep -q '^>' xinsi.fa; \
-    rm -rf /tmp/mafft-check
+    test -x /opt/mafft/libexec/mafft/tbfast; \
+    test -x /opt/mafft/libexec/mafft/mafft-profile; \
+    test -x /opt/mafft/libexec/mafft/mafft-distance; \
+    test -x /opt/mafft/libexec/mafft/mafftash_premafft.pl; \
+    test -x /opt/mafft/libexec/mafft/seekquencer_premafft.pl
 
 WORKDIR /root
 

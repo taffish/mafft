@@ -83,7 +83,7 @@ Boundaries:
     availability, so they are not covered by offline smoke tests.
 
 Container:
-  image:    ghcr.io/taffish/mafft:7.525-r1
+  image:    ghcr.io/taffish/mafft:7.525-r2
   platforms: linux/amd64, linux/arm64
   install:  /opt/mafft
 
