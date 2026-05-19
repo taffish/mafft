@@ -9,6 +9,22 @@ builds the official `mafft-7.525-with-extensions-src.tgz` source archive in a
 Debian 12 container image and exposes the upstream `mafft` command through the
 versioned `taf-mafft` command.
 
+Release `7.525-r3` is a help-only TAFFISH update. It keeps the upstream
+software, Dockerfile, runtime dependencies, smoke tests, and command behavior
+unchanged from `7.525-r2`, and refreshes the terminal `taf-mafft --help` text.
+
+Package metadata:
+
+```text
+name: mafft
+command: taf-mafft
+version: 7.525-r3
+kind: tool
+image: ghcr.io/taffish/mafft:7.525-r3
+upstream release: v7.525
+upstream runtime version: v7.525
+```
+
 ## Installation
 
 After the TAFFISH Hub index has been updated:
@@ -21,7 +37,7 @@ taf install mafft
 Install the exact release:
 
 ```sh
-taf install mafft 7.525-r2
+taf install mafft 7.525-r3
 ```
 
 For local testing before the app is published to the public index:
@@ -129,9 +145,9 @@ file when running normal workflows. Use `--thread N` for explicit threading;
 ```text
 name: mafft
 command: taf-mafft
-version: 7.525-r2
+version: 7.525-r3
 kind: tool
-image: ghcr.io/taffish/mafft:7.525-r2
+image: ghcr.io/taffish/mafft:7.525-r3
 ```
 
 ## Container
@@ -266,10 +282,10 @@ Useful checks before publishing:
 taf check
 taf build
 taf publish --release --dry-run
-docker build -t ghcr.io/taffish/mafft:7.525-r2 -f docker/Dockerfile .
-docker build --platform linux/amd64 -t ghcr.io/taffish/mafft:7.525-r2-amd64-test -f docker/Dockerfile .
-docker run --rm ghcr.io/taffish/mafft:7.525-r2 mafft --version
-docker run --rm ghcr.io/taffish/mafft:7.525-r2 mafft --help
+docker build -t ghcr.io/taffish/mafft:7.525-r3 -f docker/Dockerfile .
+docker build --platform linux/amd64 -t ghcr.io/taffish/mafft:7.525-r3-amd64-test -f docker/Dockerfile .
+docker run --rm ghcr.io/taffish/mafft:7.525-r3 mafft --version
+docker run --rm ghcr.io/taffish/mafft:7.525-r3 mafft --help
 ```
 
 The repository wrapper files are licensed under Apache-2.0. Upstream MAFFT core
