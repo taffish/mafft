@@ -1,2 +1,0 @@
-<taf-app:container:ghcr.io/taffish/mafft:7.525-r3>
-mafft ::*ARGV*::
