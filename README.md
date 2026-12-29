@@ -1,12 +1,39 @@
-# taf-mafft 7.526-r1
+# MAFFT
 
-`taf-mafft` runs [MAFFT](https://mafft.cbrc.jp/alignment/software/) and its
-upstream extensions. The package version is `7.526-r1`. The program reports
-`v7.526 (2024/Apr/26)`. The container is `ghcr.io/taffish/mafft:7.526-r1`.
+MAFFT builds multiple sequence alignments from FASTA records and can combine existing alignments.
 
-## Install and check the command
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
 
-Once this release is in the Hub index, install the exact version with
+**TAFFISH Tool** · `mafft` · `7.526-r1` · [Upstream](https://mafft.cbrc.jp/alignment/software/) · [TAFFISH Hub](https://taffish.github.io/en/apps/mafft/7.526-r1/)
+
+**[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
+
+## Installation
+
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
+
+Container platforms: `linux/amd64`, `linux/arm64`.
+
+```sh
+taf update
+taf install mafft 7.526-r1
+```
+
+## Quick Start
+
+Start with a copy of the FASTA file `in.fa` in a fresh writable directory. The shell truncates `aligned.fa` even if the command fails.
+
+```sh
+taf-mafft-v7.526-r1 --auto --thread 1 --quiet in.fa > aligned.fa
+```
+
+Check that `aligned.fa` contains the expected sequence IDs and aligned rows.
+
+## Usage
+
+### Install and check the command
+
+Install the exact release with
 
 ```sh
 taf update
@@ -21,7 +48,7 @@ MAFFT writes its own version and help to stderr. `taf-mafft -- --help` and
 `taf-mafft mafft --help` normally exit 1. `taf-mafft -- --man` writes the
 manual to stdout.
 
-## First run
+### First run
 
 Work in a new writable directory. This small synthetic example checks file
 handling. The output should have three records with the original names and
@@ -52,7 +79,7 @@ can split a `--seed` path at spaces even when it receives a single argument.
 In that case it can report `Cannot open` for just the first part of the
 name. Use a simple name for each seed copy too.
 
-### Batch input and the interactive menu
+#### Batch input and the interactive menu
 
 In scripts, use `taf-mafft mafft in.fa` or pipe nonempty data to
 `taf-mafft --quiet -`. Both `taf-mafft` alone and `taf-mafft mafft`
@@ -69,7 +96,45 @@ in addition to `-i`. Apptainer worked directly with the host terminal.
 If the `more` pager opens, press `q` and then press Enter at the exit prompt.
 Read back the file after the menu closes.
 
-## Commands and outputs
+### Optional tools and data transfer
+
+The examples above run offline. The following external requirements apply
+to additional upstream modes. Obtain any optional software and data from
+their respective providers under their own terms. They must be visible
+inside the container. Mount existing databases read-only and keep
+temporary files separate.
+
+- `--fastapair` and `--fastaparttree` require FASTA/fasta34, optionally via
+  `FASTA_4_MAFFT`. LAST needs `lastal` and `lastdb`. LaRA, FOLDALIGN,
+  DAFS and CONTRAfold need their own binaries in the locations expected
+  by MAFFT. The included `contrafoldwrap` still needs `contrafold`.
+- Avoid `--blastpair` in the stock image. This legacy path needs a private,
+  writable `$HOME/tmp` and external `formatdb` and `blastall`. It can fail
+  with `Cannot open datafile` before invoking them. Temporary copies of
+  input can remain there after failure.
+- Use `mafft-homologs.rb --help` to display usage. The short option `-h`
+  can continue processing input. In offline tests, both `-l` and `-l -h`
+  with an input file attempted a local search and printed an alignment
+  with exit 0 despite missing `psiblast`. Check the local database,
+  `psiblast` and search results separately. The upstream script defaults
+  to a remote search without `-l`, so even `-h` with input can send data
+  to NCBI BLAST. We did not run the remote search. The bundled
+  DASH client for `--dash` can send data to the DASH service. Keep private
+  data away from remote modes. The MAFFTash and SEEKQUENCER helper scripts
+  were checked for syntax only. No remote service or external database was
+  validated.
+
+### TAFFISH help
+
+```sh
+taf-mafft-v7.526-r1 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/mafft/7.526-r1/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Inputs and Outputs
+
+### Commands and outputs
 
 | Command or options after `taf-mafft` | Input and expected output |
 | --- | --- |
@@ -89,7 +154,7 @@ the preset. The 7.526 source changes an internal distance-output default in
 `core/pairlocalalign.c` from `c` to `h`. Both explicit output switches remain
 available. Check each format with its own reader.
 
-## Protect inputs and verify results
+### Protect inputs and verify results
 
 - Use fresh, distinct filenames. Shell `>` truncates its destination even if
   the command fails. `--out in.fa in.fa` can replace the original. Existing
@@ -265,7 +330,21 @@ available. Check each format with its own reader.
   verify the intended command on amd64 and check the result. Changing
   presets changes the operation.
 
-## Platforms and storage
+## Technical Details
+
+Release: [v7.526-r1](https://github.com/taffish/mafft/tree/v7.526-r1) · [Package manifest](https://github.com/taffish/mafft/blob/f6fd05415d4986516628f2b87822110bbf919ec5/taffish.toml) · Image: `ghcr.io/taffish/mafft:7.526-r1`
+
+<details>
+<summary>Package overview</summary>
+
+`taf-mafft` runs [MAFFT](https://mafft.cbrc.jp/alignment/software/) and its
+upstream extensions. The package version is `7.526-r1`. The program reports
+`v7.526 (2024/Apr/26)`. The container is `ghcr.io/taffish/mafft:7.526-r1`.
+
+</details>
+
+<details>
+<summary>Platforms and storage</summary>
 
 The Linux image is built natively for `linux/amd64` and `linux/arm64`.
 Docker and rootless Podman were exercised on both architectures. An
@@ -282,35 +361,10 @@ Keep files under the bound working directory and check host permissions
 and ownership. Allow writable temporary space under `/tmp`. The package
 has no managed databases, download helper, service, MPI build or GUI.
 
-## Optional tools and data transfer
+</details>
 
-The examples above run offline. The following external requirements apply
-to additional upstream modes. Obtain any optional software and data from
-their respective providers under their own terms. They must be visible
-inside the container. Mount existing databases read-only and keep
-temporary files separate.
-
-- `--fastapair` and `--fastaparttree` require FASTA/fasta34, optionally via
-  `FASTA_4_MAFFT`. LAST needs `lastal` and `lastdb`. LaRA, FOLDALIGN,
-  DAFS and CONTRAfold need their own binaries in the locations expected
-  by MAFFT. The included `contrafoldwrap` still needs `contrafold`.
-- Avoid `--blastpair` in the stock image. This legacy path needs a private,
-  writable `$HOME/tmp` and external `formatdb` and `blastall`. It can fail
-  with `Cannot open datafile` before invoking them. Temporary copies of
-  input can remain there after failure.
-- Use `mafft-homologs.rb --help` to display usage. The short option `-h`
-  can continue processing input. In offline tests, both `-l` and `-l -h`
-  with an input file attempted a local search and printed an alignment
-  with exit 0 despite missing `psiblast`. Check the local database,
-  `psiblast` and search results separately. The upstream script defaults
-  to a remote search without `-l`, so even `-h` with input can send data
-  to NCBI BLAST. We did not run the remote search. The bundled
-  DASH client for `--dash` can send data to the DASH service. Keep private
-  data away from remote modes. The MAFFTash and SEEKQUENCER helper scripts
-  were checked for syntax only. No remote service or external database was
-  validated.
-
-## Source and verification
+<details>
+<summary>Source and verification</summary>
 
 The [7.526 tag](https://gitlab.com/sysimm/mafft/-/tags/v7.526) resolves to
 `ee9799916df6a5d5103d46d54933f8eb6d28e244`. The
@@ -329,7 +383,15 @@ upstream manual pages, documentation and examples. Offline smoke checks
 cover command presence, versions, help, interpreters, linkage and short
 synthetic inputs. These checks establish software behavior only.
 
-## Licenses and credit
+</details>
+
+## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+Upstream license information: BSD-3-Clause AND LicenseRef-MAFFT-extensions.
+
+### Licenses and credit
 
 The TAFFISH wrapper uses [Apache-2.0](LICENSE). MAFFT core is copyright
 2009 Kazutaka Katoh under BSD-3-Clause. Retain notices, conditions and
@@ -351,3 +413,7 @@ authors before inclusion in a commercial product.
 Cite [Katoh and Standley 2013](https://doi.org/10.1093/molbev/mst010)
 (PMID 23329690) and [Katoh et al. 2002](https://doi.org/10.1093/nar/gkf436)
 (PMID 12136088). See the extension notices for additional references.
+
+### Citing TAFFISH
+
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.
