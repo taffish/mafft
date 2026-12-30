@@ -8,6 +8,16 @@ MAFFT builds multiple sequence alignments from FASTA records and can combine exi
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+MAFFT 7.526 defaults to `mafft` for multiple sequence alignment. Name it explicitly before a filename.
+
+- Presets include `linsi`, `ginsi`, `einsi`, `fftns`, `mafft-qinsi` and `mafft-xinsi`. The last can fail on arm64 with an mxscarna error.
+- `mafft-profile` joins alignments, `mafft-distance` reports distances and `mafft-sparsecore.rb` runs sparse-core alignment.
+- `mafft-homologs.rb` can send queries to NCBI by default, even with `-h`, and needs external PSI-BLAST and a database for local searches. DASH mode can also send data remotely.
+
+Several optional modes need external programs, including FASTA, LAST and CONTRAfold. Legacy `--blastpair` requires external `formatdb` and `blastall`. Use fresh output paths and verify the files because a successful exit can accompany empty or overwritten results.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
